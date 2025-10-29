@@ -1,13 +1,11 @@
 from PyQt6.QtWidgets import (
     QMainWindow,
     QWidget,
-    QLabel,
     QHBoxLayout,
     QListWidget,
     QTextEdit,
 )
-from PyQt6.QtGui import QAction, QIcon
-from PyQt6.QtCore import Qt
+from PyQt6.QtGui import QAction
 
 
 class AppUI(QMainWindow):
@@ -24,8 +22,6 @@ class AppUI(QMainWindow):
         central_widget.setLayout(self.app_layout)
         self.setGeometry(100, 100, 600, 400)
         self.setWindowTitle("Test")
-
-        # Testing
 
     def create_widget(self):
         self.list_widget = QListWidget()

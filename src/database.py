@@ -6,7 +6,7 @@ class Database:
 
     @classmethod
     def save_note(cls, title: str, body: str) -> tuple[bool, str]:
-        if title == None and title == "" and body == None and body == "":
+        if not title or not body:
             return (False, None)
 
         id = uuid.uuid4()
@@ -15,8 +15,19 @@ class Database:
         return (True, id)
 
     @classmethod
+    def update_note(cls, id: str, text: str) -> bool:
+        for d in cls.notes:
+            if d["id"] == id:
+                d["text"] = text
+                return True
+        return False
+
+    @classmethod
     def get_note(cls, id: str) -> dict:
-        pass
+        for d in cls.notes:
+            if d["id"] == id:
+                return d
+        return None
 
     @classmethod
     def delete_note(cls, id: str) -> bool:
